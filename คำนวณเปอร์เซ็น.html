@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; background-color: #f4f4f4; }
+        .container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .calculator { width: 45%; min-width: 300px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); }
+        h3 { color: #333; }
+        p { font-size: 14px; color: #555; }
+        input { width: 100%; padding: 8px; margin: 5px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px; margin-top: 10px; width: 100%; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #218838; }
+        .result { font-size: 18px; margin-top: 10px; font-weight: bold; color: #d9534f; }
+    </style>
+</head>
+<body>
+    <h2>Percentage Calculator</h2>
+    <div class="container">
+        <div class="calculator">
+            <h3>1. คำนวณ % ของจำนวน</h3>
+            <p>กรอกเปอร์เซ็นต์และค่าที่ต้องการหาผลลัพธ์ เช่น 3% ของ 10,000</p>
+            <input type="number" id="percent1" placeholder="เปอร์เซ็นต์">
+            <input type="number" id="number1" placeholder="จำนวนเต็ม">
+            <button onclick="calculate1()">คำนวณ</button>
+            <div class="result" id="result1"></div>
+        </div>
+        
+        <div class="calculator">
+            <h3>2. หาว่าจำนวนหนึ่งเป็นกี่ % ของอีกจำนวน</h3>
+            <p>กรอกค่าที่ต้องการเปรียบเทียบ เช่น 30 เป็นกี่เปอร์เซ็นต์ของ 1,000</p>
+            <input type="number" id="number2" placeholder="จำนวนที่ต้องการรู้">
+            <input type="number" id="total2" placeholder="จำนวนเต็ม">
+            <button onclick="calculate2()">คำนวณ</button>
+            <div class="result" id="result2"></div>
+        </div>
+        
+        <div class="calculator">
+            <h3>3. หาจำนวนจาก % ที่กำหนด</h3>
+            <p>กรอกค่าและเปอร์เซ็นต์ที่ต้องการหาจำนวนเต็ม เช่น 500 เป็น 10% ของเท่าไหร่</p>
+            <input type="number" id="value3" placeholder="ค่าที่กำหนด">
+            <input type="number" id="percent3" placeholder="เปอร์เซ็นต์">
+            <button onclick="calculate3()">คำนวณ</button>
+            <div class="result" id="result3"></div>
+        </div>
+        
+        <div class="calculator">
+            <h3>4. คำนวณการเปลี่ยนแปลงเป็น %</h3>
+            <p>กรอกค่าก่อนหน้าและค่าปัจจุบัน เช่น ยอดขายเดิม 1,000 ปัจจุบัน 2,000</p>
+            <input type="number" id="oldValue" placeholder="ค่าก่อนหน้า">
+            <input type="number" id="newValue" placeholder="ค่าปัจจุบัน">
+            <button onclick="calculate4()">คำนวณ</button>
+            <div class="result" id="result4"></div>
+        </div>
+        
+        <div class="calculator">
+            <h3>5. คำนวณกำไรเป็น %</h3>
+            <p>กรอกราคาทุนและราคาขาย เช่น ซื้อ 200 ขาย 300 จะได้กำไรเป็นกี่เปอร์เซ็นต์</p>
+            <input type="number" id="cost" placeholder="ราคาทุน">
+            <input type="number" id="sell" placeholder="ราคาขาย">
+            <button onclick="calculate5()">คำนวณ</button>
+            <div class="result" id="result5"></div>
+        </div>
+    </div>
+
+    <script>
+        function calculate1() {
+            let percent = document.getElementById('percent1').value;
+            let number = document.getElementById('number1').value;
+            let result = (percent / 100) * number;
+            document.getElementById('result1').innerText = result;
+        }
+
+        function calculate2() {
+            let number = document.getElementById('number2').value;
+            let total = document.getElementById('total2').value;
+            let result = (number / total) * 100;
+            document.getElementById('result2').innerText = result + "%";
+        }
+
+        function calculate3() {
+            let value = document.getElementById('value3').value;
+            let percent = document.getElementById('percent3').value;
+            let result = (value * 100) / percent;
+            document.getElementById('result3').innerText = result;
+        }
+
+        function calculate4() {
+            let oldValue = document.getElementById('oldValue').value;
+            let newValue = document.getElementById('newValue').value;
+            let result = ((newValue - oldValue) / oldValue) * 100;
+            document.getElementById('result4').innerText = result + "%";
+        }
+
+        function calculate5() {
+            let cost = document.getElementById('cost').value;
+            let sell = document.getElementById('sell').value;
+            let result = ((sell - cost) / cost) * 100;
+            document.getElementById('result5').innerText = result + "%";
+        }
+    </script>
+</body>
+</html>
